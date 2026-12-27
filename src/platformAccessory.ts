@@ -3,12 +3,13 @@ import {SleepmePlatform} from './platform.js';
 import {Client, Device} from './sleepme/client.js';
 import ReadThroughCache from './readThroughCache.js';
 import {createThermostatService} from './thermostat/service.js';
+import {createFaucetEmptyService, createFaucetOnlineService} from './faucet/service.js';
 import {createBatteryService} from './battery/service.js';
 
-type SleepmeContext = {
+interface SleepmeContext {
   device: Device;
   apiKey: string;
-};
+}
 
 /**
  * Platform Accessory
@@ -31,5 +32,7 @@ export class SleepmePlatformAccessory {
 
     createThermostatService(this, readThroughCache, device.id);
     createBatteryService(this, readThroughCache);
+    createFaucetEmptyService(this, readThroughCache);
+    createFaucetOnlineService(this, readThroughCache);
   }
 }
